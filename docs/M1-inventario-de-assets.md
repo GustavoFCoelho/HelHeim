@@ -139,7 +139,8 @@ Notas:
 - **B05 é o único bloco do M1 que o briefing e o `DESIGN.md` nomeiam.** O `03-8` o mostra como ferro
   escuro com pontos de cobre e pedaços de lápide embutidos.
 - **Pranchas conceituais dos blocos:** uma por bloco, reunidas em `catalogo/BLOCOS.md`. Em 6/12/2026
-  foram feitas as 15 de B01, B02 e B03; aguardam aprovação de formato antes das demais famílias.
+  foram feitas 71, cobrindo tudo o que não depende de decisão: as nove famílias livres de B01 a B12 e
+  27 blocos com modelo próprio da categoria C. Formato e tom foram aprovados pelo responsável.
 
 ### C. Blocos com modelo próprio e adereços
 
