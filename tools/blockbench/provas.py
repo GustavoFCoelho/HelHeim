@@ -21,8 +21,6 @@ Uso: python tools/blockbench/criar_fontes.py --provas
 """
 from __future__ import annotations
 
-import base64
-import io
 import json
 import sys
 from pathlib import Path
@@ -30,8 +28,9 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-import texturas  # noqa: E402
-from ponte import Ponte, PonteError, imagens  # noqa: E402
+import desenhos  # noqa: E402
+import pincel  # noqa: E402
+from ponte import Ponte, PonteError  # noqa: E402
 
 SAIDA = RAIZ / "test-work" / "blockbench" / "provas"
 ANIMACAO = "animation.prova_andar"  # nome que o formato Bedrock da a animacao
@@ -68,13 +67,9 @@ def provas(ponte: Ponte) -> list[tuple[str, bool, str]]:
         return f"{_info(ponte)['counts']['cubes']} cubos, cada um com a textura"
 
     def aplicar_textura() -> str:
-        memoria = io.BytesIO()
-        texturas.pedra().save(memoria, format="PNG")
-        url = "data:image/png;base64," + base64.b64encode(memoria.getvalue()).decode("ascii")
-        ponte.text("create_texture", name="mascara", width=16, height=16, data=url)
+        _, diferentes = pincel.pintar(ponte, "mascara", desenhos.PEDRA)
         ponte.text("apply_texture", id="cranio", texture="mascara", applyTo="all")
-        imagem = imagens(ponte.call("get_texture", texture="mascara"))
-        return f"pixels enviados como data URL viraram textura; {len(imagem)} imagem devolvida"
+        return f"desenho de 32 x 32 pintado pelo pincel, {diferentes} pixels fora do desenho"
 
     def criar_animacao() -> str:
         ponte.text("create_animation", name="prova_andar", loop=True, animation_length=1.0,

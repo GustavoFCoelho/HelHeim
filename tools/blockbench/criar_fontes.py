@@ -1,17 +1,18 @@
 #!/usr/bin/env python3
 """Cria as fontes editaveis dos blocos no Blockbench, pela ponte, e salva os .bbmodel.
 
-Para cada bloco: gera as texturas (texturas.py), abre um projeto no formato de bloco
-Java, carrega as texturas, monta o cubo de 16 x 16 x 16, grava o .bbmodel em
-assets/blockbench/blocos e tira uma captura para assets/blockbench/previas. Nada e
-exportado para o jogo.
+Para cada bloco: pinta no Blockbench os desenhos de desenhos.py (32 x 32, feitos a
+mao), monta o cubo de 16 x 16 x 16 no formato de bloco Java, grava o .bbmodel em
+assets/blockbench/blocos, tira a captura para assets/blockbench/previas e monta a
+folha da familia (prancha ao lado do resultado) em assets/blockbench/previas.
+Nada e exportado para o jogo.
 
-Tres regras da ponte, aprendidas na prova (provas.py):
-- o cubo so e criado se a textura ja existir;
-- a textura recebida como caminho de arquivo leva o nome do arquivo; recebida como
-  data URL, leva o nome pedido. Por isso os pixels sao enviados como data URL;
-- trocar de projeto descarta o que nao foi salvo, sem aviso. Por isso cada projeto e
-  gravado antes de o proximo ser aberto.
+Receita aprovada pelo responsavel em 6/12/2026: face lisa, 32 x 32, desenhos
+pixel a pixel.
+
+Regras da ponte: o cubo so e criado com textura ja existente; trocar de projeto
+descarta o que nao foi salvo, sem aviso, por isso cada projeto e gravado antes do
+proximo. As regras de pintura estao em pincel.py.
 
 Uso, a partir da raiz do repositorio, com o Blockbench aberto:
 
@@ -22,22 +23,23 @@ Uso, a partir da raiz do repositorio, com o Blockbench aberto:
 """
 from __future__ import annotations
 
-import base64
-import io
 import json
-import re
 import sys
 from dataclasses import dataclass
 from pathlib import Path
 
+from PIL import Image
+
 RAIZ = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-import texturas  # noqa: E402
-from ponte import Ponte, PonteError, imagens  # noqa: E402
+import desenhos  # noqa: E402
+import pincel  # noqa: E402
+from ponte import Ponte, PonteError  # noqa: E402
 
 FONTES = RAIZ / "assets" / "blockbench" / "blocos"
 PREVIAS = RAIZ / "assets" / "blockbench" / "previas"
+PRANCHAS = RAIZ / "catalogo" / "artes" / "blocos"
 CUBO = {"from": [-8, 0, -8], "to": [8, 16, 8], "origin": [0, 0, 0]}
 
 
@@ -46,75 +48,84 @@ class Bloco:
     id: str
     slug: str
     nome: str
-    lado: str
-    topo: str | None = None  # None: a face de cima usa a mesma textura da lateral
+    texturas: dict[str, str]  # "lado" (obrigatoria), "topo", "base": nome do desenho
 
     @property
     def arquivo(self) -> str:
         return f"{self.id}-{self.slug}"
 
 
+def _bloco(id: str, slug: str, nome: str, lado: str, topo: str | None = None) -> Bloco:
+    texturas = {"lado": lado}
+    if topo:
+        texturas["topo"] = topo
+    return Bloco(id, slug, nome, texturas)
+
+
 B01 = [
-    Bloco("b01-01", "pedra-do-limiar", "Pedra do Limiar", "pedra", "pedra_topo"),
-    Bloco("b01-02", "pedregulho-do-limiar", "Pedregulho do Limiar", "pedregulho"),
-    Bloco("b01-03", "tijolos-do-limiar", "Tijolos do Limiar", "tijolos"),
-    Bloco("b01-04", "tijolos-trincados-do-limiar", "Tijolos do Limiar trincados", "tijolos_trincados"),
-    Bloco("b01-05", "tijolos-talhados-do-limiar", "Tijolos do Limiar talhados", "talhados_cruz", "pedra_lisa"),
-    Bloco("b01-06", "tijolos-com-patina-do-limiar", "Tijolos do Limiar com pátina", "com_patina"),
-    Bloco("b01-07", "laje-do-caminho", "Laje do Caminho", "laje"),
-    Bloco("b01-08", "laje-do-caminho-desgastada", "Laje do Caminho desgastada", "laje_gasta"),
+    _bloco("b01-01", "pedra-do-limiar", "Pedra do Limiar", "pedra", "pedra_topo"),
+    _bloco("b01-02", "pedregulho-do-limiar", "Pedregulho do Limiar", "pedregulho"),
+    _bloco("b01-03", "tijolos-do-limiar", "Tijolos do Limiar", "tijolos"),
+    _bloco("b01-04", "tijolos-trincados-do-limiar", "Tijolos do Limiar trincados", "tijolos_trincados"),
+    _bloco("b01-05", "tijolos-talhados-do-limiar", "Tijolos do Limiar talhados", "talhados_cruz", "pedra_lisa"),
+    _bloco("b01-06", "tijolos-com-patina-do-limiar", "Tijolos do Limiar com pátina", "com_patina"),
+    _bloco("b01-07", "laje-do-caminho", "Laje do Caminho", "laje"),
+    _bloco("b01-08", "laje-do-caminho-desgastada", "Laje do Caminho desgastada", "laje_gasta"),
 ]
 
 FAMILIAS: dict[str, list[Bloco]] = {"b01": B01}
 
 
-def _url(nome: str) -> str:
-    """Gera a textura e devolve os pixels como data URL."""
-    memoria = io.BytesIO()
-    texturas.TEXTURAS[nome]().save(memoria, format="PNG")
-    return "data:image/png;base64," + base64.b64encode(memoria.getvalue()).decode("ascii")
-
-
-def _id_cubo(resposta: str) -> str:
-    """Extrai o identificador do cubo da resposta de place_cube."""
-    achado = re.search(r"ID ([0-9a-f-]{36})", resposta)
-    if not achado:
-        raise PonteError(f"resposta de place_cube sem identificador: {resposta[:120]}")
-    return achado.group(1)
-
-
 def criar_bloco(ponte: Ponte, bloco: Bloco) -> dict:
-    """Abre o projeto do bloco, monta o cubo, grava o .bbmodel e tira a captura."""
+    """Abre o projeto do bloco, pinta, monta o cubo, grava o .bbmodel e tira a captura."""
     FONTES.mkdir(parents=True, exist_ok=True)
     PREVIAS.mkdir(parents=True, exist_ok=True)
+    pintados = {}
     ponte.text("create_project", name=bloco.arquivo, format="java_block")
-    ponte.text("create_texture", name=bloco.lado, width=16, height=16, data=_url(bloco.lado))
-    if bloco.topo:
-        ponte.text("create_texture", name=bloco.topo, width=16, height=16, data=_url(bloco.topo))
-        resposta = ponte.text(
-            "place_cube", elements=[{**CUBO, "name": bloco.nome}], texture=bloco.topo, faces=["up"]
-        )
-        ponte.text("apply_texture", id=_id_cubo(resposta), texture=bloco.lado, applyTo="blank")
+    _, pintados[bloco.texturas["lado"]] = pincel.pintar(ponte, bloco.texturas["lado"], desenhos.DESENHOS[bloco.texturas["lado"]])
+    if "topo" in bloco.texturas:
+        _, pintados[bloco.texturas["topo"]] = pincel.pintar(ponte, bloco.texturas["topo"], desenhos.DESENHOS[bloco.texturas["topo"]])
+        resposta = ponte.text("place_cube", elements=[{**CUBO, "name": bloco.nome}], texture=bloco.texturas["topo"], faces=["up"])
+        ponte.text("apply_texture", id=pincel.id_do_cubo(resposta), texture=bloco.texturas["lado"], applyTo="blank")
     else:
-        ponte.text("place_cube", elements=[{**CUBO, "name": bloco.nome}], texture=bloco.lado, faces=True)
+        ponte.text("place_cube", elements=[{**CUBO, "name": bloco.nome}], texture=bloco.texturas["lado"], faces=True)
     destino = FONTES / f"{bloco.arquivo}.bbmodel"
     ponte.text("export_model", codec_id="project", path=str(destino), max_content_length=0)
-    for i, (ext, dados) in enumerate(imagens(ponte.call("capture_screenshot"))):
-        (PREVIAS / f"{bloco.arquivo}{'' if i == 0 else f'-{i}'}.{ext}").write_bytes(dados)
-    return conferir(destino)
+    recorte = pincel.capturar(ponte, PREVIAS / f"{bloco.arquivo}.png")
+    conferir(destino)
+    return {"pixels_fora_do_desenho": sum(pintados.values()), "captura": recorte}
 
 
-def conferir(caminho: Path) -> dict:
-    """Le o .bbmodel gravado e confere o essencial."""
+def conferir(caminho: Path) -> None:
+    """Le o .bbmodel gravado e confere formato, cubo e texturas."""
     dados = json.loads(caminho.read_text(encoding="utf-8"))
     formato = dados.get("meta", {}).get("model_format")
-    if formato != "java_block":
-        raise PonteError(f"{caminho.name}: formato {formato or 'ausente'}, esperado java_block")
-    return {
-        "cubos": len(dados.get("elements", [])),
-        "texturas": [t.get("name") for t in dados.get("textures", [])],
-        "resolucao": [dados.get("resolution", {}).get("width"), dados.get("resolution", {}).get("height")],
-    }
+    if formato != "java_block" or len(dados.get("elements", [])) != 1 or not dados.get("textures"):
+        raise PonteError(f"{caminho.name}: formato {formato}, {len(dados.get('elements', []))} cubos, {len(dados.get('textures', []))} texturas")
+
+
+def folha(familia: str, capturas: dict[str, Image.Image]) -> Path:
+    """Monta a folha da familia: a prancha de cada bloco ao lado do que ficou pronto."""
+    altura = 230
+    celulas = []
+    for bloco in FAMILIAS[familia]:
+        prancha = Image.open(PRANCHAS / f"{bloco.arquivo}.png").convert("RGB").crop((40, 90, 730, 850))
+        prancha = prancha.resize((round(prancha.width * altura / prancha.height), altura), Image.Resampling.LANCZOS)
+        render = capturas[bloco.arquivo]
+        render = render.resize((round(render.width * altura / render.height), altura), Image.Resampling.LANCZOS)
+        celulas.append((bloco.arquivo, prancha, render))
+    por_linha = 4
+    largura_celula = max(p.width + r.width + 8 for _, p, r in celulas)
+    linhas = (len(celulas) + por_linha - 1) // por_linha
+    img = Image.new("RGB", (por_linha * (largura_celula + 16) + 16, linhas * (altura + 16) + 16), pincel.PAPEL)
+    for i, (_, prancha, render) in enumerate(celulas):
+        x = 16 + (i % por_linha) * (largura_celula + 16)
+        y = 16 + (i // por_linha) * (altura + 16)
+        img.paste(prancha, (x, y))
+        img.paste(render, (x + prancha.width + 8, y))
+    caminho = PREVIAS / f"folha-{familia}.png"
+    img.save(caminho)
+    return caminho
 
 
 def principal(argv: list[str] | None = None) -> int:
@@ -126,24 +137,27 @@ def principal(argv: list[str] | None = None) -> int:
 
         return provas.principal()
     alvo = args[0] if args else None
-    blocos = [
-        b
-        for familia, lista in FAMILIAS.items()
-        for b in lista
-        if alvo is None or b.id == alvo or familia == alvo
-    ]
-    if not blocos:
+    familias = [f for f in FAMILIAS if alvo is None or f == alvo or any(b.id == alvo for b in FAMILIAS[f])]
+    if not familias:
         print(f"nenhum bloco corresponde a {alvo!r}", file=sys.stderr)
         return 2
     ponte = Ponte()
     falhas = 0
-    for bloco in blocos:
-        try:
-            print(f"{bloco.arquivo}: {criar_bloco(ponte, bloco)}")
-        except (PonteError, ValueError, KeyError, OSError) as erro:
-            falhas += 1
-            print(f"{bloco.arquivo}: FALHOU ({erro})", file=sys.stderr)
-    print(f"{len(blocos) - falhas} de {len(blocos)} fontes criadas em {FONTES}")
+    for familia in familias:
+        capturas = {}
+        for bloco in FAMILIAS[familia]:
+            if alvo and alvo != familia and bloco.id != alvo:
+                continue
+            try:
+                resultado = criar_bloco(ponte, bloco)
+                capturas[bloco.arquivo] = resultado.pop("captura")
+                print(f"{bloco.arquivo}: {resultado}")
+            except (PonteError, ValueError, KeyError, OSError) as erro:
+                falhas += 1
+                print(f"{bloco.arquivo}: FALHOU ({erro})", file=sys.stderr)
+        if len(capturas) == len(FAMILIAS[familia]):
+            print("folha da familia:", folha(familia, capturas))
+    print(f"{falhas} falhas em {familias}")
     return 1 if falhas else 0
 
 
