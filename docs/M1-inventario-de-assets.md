@@ -24,8 +24,8 @@
   subsolo e o ambiente sonoro do bioma (seção 3).
 - **Dá para começar sem esperar decisão:** paleta, famílias de blocos, a maioria dos adereços, a
   lança, o ferro sepulcral, a lanterna e a geometria da alma e do Cão (seção 8).
-- **Espera decisão:** 27 entradas têm alguma parte que espera R1 a R7, e 7 esperam as quatro decisões
-  novas que este inventário levanta, N1 a N4 (seção 9).
+- **Espera decisão:** 27 entradas têm alguma parte que espera R1 a R7. Das decisões novas, N1 e N2
+  foram decididas em 6/12/2026; N3 ainda trava duas entradas e N4 nenhuma (seção 9).
 
 ## 2. Como ler
 
@@ -118,16 +118,16 @@ as texturas da família. As famílias em itálico têm nome proposto.
 | B01 | *Pedra do Limiar* | pedra, pedregulho, tijolos, tijolos trincados, tijolos talhados com cruz, tijolos com pátina, laje do caminho, laje desgastada | estrada, muralha, mausoléus, pátio, torre | tijolos de pedra no abrigo; pedra comum no terreno | — |
 | B02 | *Lousa Sepulcral* | pedra escura, tijolos escuros, talhada com cruz, pilar com relevo | piso e paredes do interior, estela, pedestais de braseiro | ardósia e ardósia polida | — |
 | B03 | *Calcário de Tumba* | bloco, tijolos, talhado com caveira | túmulo rachado | nada | — |
-| B04 | Terreno base | pedra-do-limiar bruta, lousa profunda, cascalho de cinza, terra de almas | todo o subsolo e a superfície | pedra, ardósia, cascalho, tufo, calcita, terra de almas | **N1**, **N2** |
+| B04 | Terreno base | pedra-do-limiar bruta, lousa profunda, cascalho de cinza, terra de almas | todo o subsolo e a superfície | pedra, ardósia, cascalho, tufo, calcita, terra de almas | — |
 | B05 | Minério de Ferro Sepulcral | veio em pedra-do-limiar, veio em lousa profunda | subsolo da região; veio exposto na escada do túmulo rachado | nada | — |
 | B06 | *Cipreste Negro* | tronco, tronco descascado, tábuas, porta, alçapão, cerca, escada, laje, viga | abrigo, torre sineira, arcos, arcada, postes, molduras de porta | cerca de carvalho escuro | — |
 | B07 | *Telha de Bronze Oxidado* | telha, telha com cravo, laja fina, escada | telhado do abrigo, cobertura da torre | lajes e tijolos de ardósia | — |
 | B08 | *Linho Fúnebre* | pano em camada fina, pano pendurado, mortalha drapejada | paredes do abrigo, sarcófagos, nichos, portais | nada | — |
 | B09 | *Estandarte Fúnebre* | marfim, pátina e oxblood; liso e com cruz | colunas do claustro, arcos, postes da estrada | nada | — |
-| B10 | Solos | cinza compacta, terra de almas; e a neve | terreno aberto | bloco de neve, terra de almas | **N2** |
-| B11 | *Gelo de Limiar* | gelo; a água continua do jogo com a cor do bioma | costa e rios congelados | gelo empacotado | **N1**, **N2** |
+| B10 | Solos | cinza compacta, terra de almas; e a neve | terreno aberto | bloco de neve, terra de almas | — |
+| B11 | *Gelo de Limiar* | gelo; a água continua do jogo com a cor do bioma | costa e rios congelados | gelo empacotado | — |
 | B12 | Vegetação | erva-de-geada em duas alturas, restolho de cinza, arbusto de cobre, limo pendente | bordas das lápides, muros, estrada | nenhuma planta própria | — |
-| B13 | *Cristal de Limiar* | cristal luminoso | fissura do túmulo rachado, veios no terreno | nada | **N1** |
+| B13 | *Cristal de Limiar* | cristal luminoso | fissura do túmulo rachado, veios no terreno | nada | — |
 | B14 | Laje congelada | variante da laje do caminho | faixa deixada pelo sopro | nada | **R3** |
 
 Notas:
@@ -139,8 +139,8 @@ Notas:
 - **B05 é o único bloco do M1 que o briefing e o `DESIGN.md` nomeiam.** O `03-8` o mostra como ferro
   escuro com pontos de cobre e pedaços de lápide embutidos.
 - **Pranchas conceituais dos blocos:** uma por bloco, reunidas em `catalogo/BLOCOS.md`. Em 6/12/2026
-  foram feitas 71, cobrindo tudo o que não depende de decisão: as nove famílias livres de B01 a B12 e
-  27 blocos com modelo próprio da categoria C. Formato e tom foram aprovados pelo responsável.
+  foram feitas 77: as famílias de blocos cúbicos já liberadas, de B01 a B13 menos B14, e 27 blocos com
+  modelo próprio da categoria C. Formato e tom foram aprovados pelo responsável.
 
 ### C. Blocos com modelo próprio e adereços
 
@@ -212,7 +212,7 @@ adereços das categorias B e C, e é isso que define o que precisa existir antes
 | E09 | Mausoléus | interior e pátio | `m1-03`, `03-1` | nada | **S** duas variantes: com frontão e câmara quadrada | — |
 | E10 | Pátio das lápides | arena do Cão | `m1-03`, `m1-07` a `m1-11` | nada | **S** arcada, lápides altas, braseiros fixos, túmulos baixos | faixa de gelo: **R3** |
 | E11 | Túmulo do Overworld | ponto de partida | `m1-01`, `02-0` | nada | **S** tumba com C10, C11 e a fogueira das almas | **R1** |
-| E12 | Ruínas de fundo | horizonte | `03-1`, `02-1`, `01` | nada | **S** arcadas e muros em silhueta | **N1** |
+| E12 | Ruínas de fundo | horizonte | `03-1`, `02-1`, `01` | nada | **S** arcadas e muros em silhueta | — |
 | E13 | Ciprestes mortos | estrada e pátio | `m1-07`, `03-1` | nada | **S** árvores sem folhas feitas de B06 | — |
 
 Nota: os marcos do horizonte de `m1-12` e `01` (mastros do rio e chaminés da forja) pertencem ao M2.
@@ -286,6 +286,11 @@ Caminho proposto para cada tipo de asset:
 Pasta proposta para as fontes: `assets/blockbench/<categoria>/`. Os arquivos prontos para o jogo só
 entram em `src/main/resources/` na integração.
 
+**Atualização de 6/12/2026:** a ponte está provada operação por operação (T4.2) e as oito primeiras
+fontes, as da Pedra do Limiar, estão criadas em `assets/blockbench/blocos/`. O encadeamento, a prova
+e as regras da ponte estão em `docs/M1-fontes-editaveis.md`. A pasta real é
+`assets/blockbench/blocos/`, com as capturas em `assets/blockbench/previas/`.
+
 ## 8. Ordem de criação e o que está liberado
 
 Ordem por dependência. O que está em "liberado" não espera nenhuma decisão sua.
@@ -296,7 +301,7 @@ Ordem por dependência. O que está em "liberado" não espera nenhuma decisão s
 | 2 | Famílias de blocos | B01, B02, B03, B06, B07, B08, B09, B12 | liberado |
 | 3 | Adereços | C01, C02 (aceso), C04, C05, C06 (menos a forma baixa), C07, C08, C09, C12 a C17 | liberado; precisa do passo 2 |
 | 4 | Itens | D01, D02, D03, D07 | liberado |
-| 5 | Ferro sepulcral e terreno | B05; depois B04, B10, B11, B13 | B05 liberado; as outras esperam N1 e N2 |
+| 5 | Ferro sepulcral e terreno | B05; depois B04, B10, B11, B13 | liberado (N1 e N2 decididas em 6/12/2026) |
 | 6 | Alma | A03 | geometria e textura liberadas; animação espera TD3 |
 | 7 | Cão de cinza | A01, F01, F04 | geometria, textura e pivôs liberados; animação espera TD3 |
 | 8 | Abrigo de coveiro | C18, C19, C21, E01, E05 | espera R4 (e R7 para a cama) |
@@ -327,6 +332,10 @@ As recomendações seguem as do mapa e continuam propostas até você decidir.
 ### 9.2 Decisões novas que o inventário levanta
 
 Todas mudam o tamanho do M1 ou o que a dimensão contém, por isso são suas.
+
+> **Atualização de 6/12/2026:** N1 e N2 decididas pelo responsável, seguindo a recomendação. N1 =
+> opção (b): o percurso, mais o terreno base, o gelo, os cristais e as ruínas de fundo. N2 = neve,
+> água, fogueira das almas, pérola do End e escudo. N3 e N4 continuam propostas.
 
 | # | Decisão | Opções | Entradas que esperam | Recomendação (proposta) | Precisa de resposta até |
 |---|---|---|---|---|---|

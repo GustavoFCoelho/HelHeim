@@ -20,7 +20,7 @@ Cada bloco tem uma prancha própria, sem texto, sobre papel cinza-quente, em tr�
 3. **Embaixo à direita,** uma vinheta em primeira pessoa do bloco no lugar onde aparece na aventura.
 
 A direção de arte é a do catálogo: guache com marca de formão quadrado, detalhes na escala do bloco,
-sem letras. O gerador manteve todos os prompts como enviados (`promptKept: true` nas 71 pranchas).
+sem letras. O gerador manteve todos os prompts como enviados (`promptKept: true` nas 77 pranchas).
 
 ## Estado
 
@@ -35,15 +35,18 @@ sem letras. O gerador manteve todos os prompts como enviados (`promptKept: true`
 | B08 · Linho Fúnebre | 3 | 3 | — |
 | B09 · Estandarte Fúnebre | 6 | 6 | — |
 | B12 · Vegetação | 5 | 5 | — |
-| B04, B10, B11, B13 | 8 | 0 | 8 |
+| B04 · Terreno base | 3, além da Pedra do Limiar de B01 | 3 | — |
+| B10 · Solos | 1 (a neve fica do Minecraft) | 1 | — |
+| B11 · Gelo de Limiar | 1 | 1 | — |
+| B13 · Cristal de Limiar | 1 | 1 | — |
 | B14 · Laje congelada | 1 | 0 | 1 |
 | C · Blocos com modelo próprio, livres de decisão | 14 entradas | 27 | — |
 | C03, C10, C11, C18, C19, C20, C21 | 7 entradas | 0 | 7 |
 
-Ao todo são 71 pranchas, uma por bloco, para tudo o que não depende de decisão. Nos blocos que não
-são cubos, as duas primeiras vistas se adaptam à forma. Ficam para depois as que esperam resposta
-sua: B04, B10, B11 e B13 dependem de N1 e N2; B14 depende de R3; os sete blocos com modelo próprio da
-última linha dependem de R1, R4, R5 ou R6.
+Ao todo são 77 pranchas, uma por bloco. Nos blocos que não são cubos, as duas primeiras vistas se
+adaptam à forma. As seis de B04, B10, B11 e B13 foram feitas depois que o responsável decidiu N1 e
+N2, em 6/12/2026. Ficam para depois só as que ainda esperam resposta: B14 e os sete blocos com
+modelo próprio da última linha, que dependem de R1, R3, R4, R5 ou R6.
 
 ## B01 · Pedra do Limiar
 
@@ -152,6 +155,40 @@ Três cores, lisos e com cruz.
 | Restolho de cinza | [b12-03](artes/blocos/b12-03-restolho-de-cinza.png) | bordas da estrada |
 | Arbusto de cobre | [b12-04](artes/blocos/b12-04-arbusto-de-cobre.png) | além da grade |
 | Limo pendente | [b12-05](artes/blocos/b12-05-limo-pendente.png) | galhos dos ciprestes |
+
+## B04 · Terreno base
+
+A pedra que sustenta a dimensão, no lugar da pedra, da ardósia e do cascalho do
+Minecraft. A pedra bruta do terreno é a própria Pedra do Limiar (B01.01), por isso não
+tem prancha própria.
+
+| Bloco | Prancha | Onde aparece |
+|---|---|---|
+| Lousa Profunda | [b04-02](artes/blocos/b04-02-lousa-profunda.png) | subsolo profundo |
+| Cascalho de Cinza | [b04-03](artes/blocos/b04-03-cascalho-de-cinza.png) | praias e encostas soltas |
+| Terra de Almas | [b04-04](artes/blocos/b04-04-terra-de-almas.png) | chão onde arde o fogo de almas |
+
+## B10 · Solos
+
+A superfície da dimensão. A neve continua sendo a do Minecraft, conforme a decisão N2.
+
+| Bloco | Prancha | Onde aparece |
+|---|---|---|
+| Cinza Compacta | [b10-01](artes/blocos/b10-01-cinza-compacta.png) | terreno aberto |
+
+## B11 · Gelo de Limiar
+
+A água continua sendo a do jogo, com a cor do bioma.
+
+| Bloco | Prancha | Onde aparece |
+|---|---|---|
+| Gelo de Limiar | [b11-01](artes/blocos/b11-01-gelo-de-limiar.png) | costa e rios congelados |
+
+## B13 · Cristal de Limiar
+
+| Bloco | Prancha | Onde aparece |
+|---|---|---|
+| Cristal de Limiar | [b13-01](artes/blocos/b13-01-cristal-de-limiar.png) | fissura do túmulo rachado, veios no terreno |
 
 ## C · Blocos com modelo próprio
 
@@ -275,6 +312,16 @@ Conferi cada prancha contra o formato e contra a direção do catálogo.
 - **Sarcófago com estátua:** a estátua é um cão deitado de pedra, como no `m1-03`. Não é o Cão da Pira
   e não deve ser confundido com ele: é cinza, sem chamas e sem máscara de marfim.
 
+**As seis liberadas por N1 e N2 (B04, B10, B11 e B13).**
+
+- **Formato:** as seis têm as três vistas, sem texto.
+- **Cascalho de Cinza:** os seixos vieram grandes e redondos, mais próximos de brita do
+  que de cascalho. Cabe afinar na textura.
+- **Terra de Almas:** os brilhos ciano nas fendas saíram bem marcados. É o que a
+  distingue do solo do jogo.
+- **Cinza Compacta:** veio com neve no topo, como a Laje do Caminho desgastada; fica
+  para a modelagem.
+
 ## Como as pranchas foram pedidas
 
 Todo prompt tem uma parte fixa e três trechos que mudam de bloco para bloco. O gerador não alterou
@@ -350,6 +397,12 @@ descreve a forma e "per face" vira "per block face"):
 | b12-03 | b01-03, m1-02, m1-07 | "ash stubble": a tuft of dry dead grass growing from one block of ground: sparse stiff square blades, pale straw-yellow fading to ash-grey at the tips, no taller than half a block. | moita de nove plantas, 3 × 3 | tufts of this dead grass scattered along the verges of the paved cemetery road, between frost plants and snow, with leaning gravestones beyond. |
 | b12-04 | b01-03, m1-12, 01 | "copperleaf shrub": a small leafless-looking shrub block: a few dark twiggy square branches growing from one block of ground, no taller than a full block, bearing a handful of small blocky leaves of rust-copper red-brown. | fileira de quatro arbustos | these copper-leaved shrubs growing beside the road beyond the cemetery gate, with a mossy stone marker and light snow. |
 | b12-05 | b01-03, m1-07, b06-03 | "hanging hoarfrost": a plant block that hangs downward from a ceiling or branch: a cluster of pale grey-green threads and tiny icicles dangling from the top of the block space, with no soil and no pot. | fileira pendurada de uma viga, 4 × 1 | these hanging growths dangling from the bare dark branches of a dead cypress tree beside the arena of the gravestones, with snow on the branches. |
+| b04-02 | b01-03, b02-01, 03-11-2 | "deep sepulchral slate": a rough monolithic block of very dark slate, almost black with a blue-grey cast, harder and tighter in grain than dressed slate, with a few tiny pale mineral flecks and blunt blocky edges. No bricks and no mortar. | parede 4 × 3 | a deep underground gallery whose floor and walls are this dark slate, lit only by a copper brazier with a cyan flame, with white frost plants at its foot. |
+| b04-03 | b01-03, b01-02, m1-01 | "ash gravel": a block of loose gravel made of many small angular pebbles of grey and blue-grey stone mixed with pale ash-grey clinker grains, with dark gaps between the pebbles, loose and rough, with no mortar. | talude 4 × 3 | a low slope of ash gravel on a frozen shore, mixed with thin snow and white frost plants, dark stone and pale ice beyond. |
+| b04-04 | b01-03, m1-03, m1-07 | "soul soil": a block of dark umber-brown earth, compact and ashy, with darker cracks and crevices in which faint glimmers of cyan soul fire show, and a few tiny flecks of pale bone; this is the ground on which soul fire burns. | barreira 4 × 3 | a patch of this soil on the ground beside the cemetery road, with a few small blue soul flames burning on it and thin snow around the patch. |
+| b10-01 | b01-03, m1-02, 01 | "compacted ash": the surface soil of Helheim: a block of fine compacted pale ash-grey soil with faint horizontal drift lines, a few darker clinker grains, and a thin dusting of snow on the top face. | barreira 4 × 3 | an open stretch of pale ash ground dusted with snow at the roadside, with white frost plants, tufts of dry grass and one leaning gravestone. |
+| b11-01 | b01-03, 01, m1-01 | "threshold ice": a block of dense pale ice, pale icy blue-white tinged with teal, semi-opaque with faint blocky internal cracks and a few small bubbles, a smooth frosted surface with a slight cold sheen at the edges. | barreira 4 × 3 | a frozen shore where sheets of this pale teal ice meet snow and dark stone, with calm dark water beyond, in light snowfall. |
+| b13-01 | b01-03, 03-11-3, m1-02 | "threshold crystal": a block of dark blue-grey slate shot through with crystals: clusters of small blocky crystals of luminous cyan growing out of every face from a core of dark slate, glowing softly like soul fire, with a few crystal points standing proud of the block's surface. | parede 4 × 3 | cyan crystals glowing in the fissure of the pale cracked tomb, lighting a short stone staircase that descends between the masonry toward a dark passage. |
 | c01-01 | b01-03, m1-01, m1-03 | "return brazier": the low brazier that stands at the back of the gravedigger's shelter and brings the traveller home: a squat wide bowl of dark slate, less than half a block tall, carved with one funerary cross on each of its four sides, holding dark logs and a small precious flame of cyan soul fire. | elevações frente e lado | the brazier burning at the back of the timber gravedigger's shelter, its cyan light on the plank walls, seen from the doorway with the snowy cemetery beyond. |
 | c02-01 | b01-03, m1-03, b07-01 | "threshold brazier": a squat square basket of dark copper with a band of verdigris patina and small square rivets, open lattice sides with cross-shaped openings and a flat rim, less than half a block tall, burning with a bright cyan flame of soul fire. | elevações frente e lado | the brazier burning on top of a dark slate pedestal in a mausoleum gallery, its cyan light pooling on the dark floor and revealing glowing cyan paw prints. |
 | c02-02 | b01-03, 03-1, 02-0 | "pillar flame bowl": a small round bowl of dark copper with a verdigris rim and a short square foot, made to sit on top of a wall pillar, less than a quarter of a block tall, holding a compact cyan flame of soul fire. | elevações frente e lado | a row of square stone gate pillars of the Necropolis wall, each topped by one of these bowls with its cyan flame, behind a dark iron fence in light snow. |
@@ -381,7 +434,7 @@ descreve a forma e "per face" vira "per block face"):
 ## Registro da sessão
 
 - **Tempo:** não medido.
-- **Gerações:** 71, nenhuma repetida. A primeira (b01-03) serviu de calibração do formato e ficou
+- **Gerações:** 77, nenhuma repetida. A primeira (b01-03) serviu de calibração do formato e ficou
   como referência de layout das demais.
 - **Rodadas de correção:** nenhuma. O responsável aprovou formato e tom em 6/12/2026 e não pediu
   correção nas quinze primeiras.

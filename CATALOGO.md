@@ -131,4 +131,4 @@ No claustro, a coluna oferece abrigo. Na galeria de ossos, a largura do corredor
 
 ### Blocos próprios · pranchas por bloco
 
-A partir de 6 de dezembro de 2026, o GLM 5.4 produz as pranchas conceituais dos blocos próprios da dimensão, uma por bloco. São propostas que esperam aprovação antes de virar textura, e estão reunidas em [Pranchas de blocos](catalogo/BLOCOS.md), com os prompts. Estão feitas as 71 de tudo o que não depende de decisão de escopo: as nove famílias de blocos cúbicos e 27 blocos com modelo próprio.
+A partir de 6 de dezembro de 2026, o GLM 5.4 produz as pranchas conceituais dos blocos próprios da dimensão, uma por bloco. São propostas que esperam aprovação antes de virar textura, e estão reunidas em [Pranchas de blocos](catalogo/BLOCOS.md), com os prompts. Estão feitas 77: as famílias de blocos cúbicos já liberadas e 27 blocos com modelo próprio.
