@@ -128,3 +128,7 @@ No claustro, a coluna oferece abrigo. Na galeria de ossos, a largura do corredor
 | Prancha | O que o jogador vê |
 |---|---|
 | [![A primeira alma passa](catalogo/artes/m1-12-lanterna.png)](catalogo/artes/m1-12-lanterna.png) **A primeira alma passa** | A lanterna passa à mão secundária. Onde a alma antes parava, a grade está aberta; além dela, as inscrições revelam as duas estradas. |
+
+### Blocos próprios · pranchas por bloco
+
+A partir de 6 de dezembro de 2026, o GLM 5.4 produz as pranchas conceituais dos blocos próprios da dimensão, uma por bloco. São propostas que esperam aprovação antes de virar textura, e estão reunidas em [Pranchas de blocos](catalogo/BLOCOS.md), com os prompts. As primeiras famílias feitas são a Pedra do Limiar, a Lousa Sepulcral e o Calcário de Tumba.
