@@ -1,0 +1,44 @@
+# Gradle
+.gradle/
+build/
+!gradle/wrapper/gradle-wrapper.jar
+!**/src/main/**/build/
+run/
+runs/
+out/
+*.log
+*.log.gz
+# ...exceto as evidencias de entrega, que devem ser versionadas
+!docs/entregas/**/*.log
+
+# Python
+__pycache__/
+*.pyc
+
+# Log do instalador do NeoForge (cai na pasta atual)
+*-installer.jar.log
+
+# IDE
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.settings/
+.classpath
+.project
+bin/
+eclipse/
+.metadata/
+
+# Ambientes de teste (mundos, servidores, credenciais locais) nunca são versionados
+testenv/
+test-work/
+*.dat
+*.dat_old
+*.mca
+*.mcr
+
+# Segredos: jamais versionar
+.env
+*.secret

@@ -1,0 +1,13 @@
+  JAR do mod: D:\Git\Helheim\testenv\results\20261204-200441\control-round1-assets\control.jar
+  JAR do vanilla: D:\Git\Helheim\testenv\ref\vanilla-1.21.1\client-1.21.1.jar
+  bloco helheim:return_brazier  (assets/helheim/blockstates/return_brazier.json, 1 variante(s) de modelo)
+    modelo minecraft:block/soul_campfire
+      cadeia de pais: vanilla:minecraft:block/soul_campfire -> vanilla:minecraft:block/template_campfire -> vanilla:minecraft:block/block
+      render_type: nenhum modelo da cadeia declara -> padrao do NeoForge para bloco fora do mapa do vanilla: solid
+      textura #fire        minecraft:block/soul_campfire_fire (16x128): 1049 de 2048 pixels transparentes (51%)
+      textura #lit_log     minecraft:block/soul_campfire_log_lit (16x64): 0 de 1024 pixels transparentes (0%)
+      textura #log         minecraft:block/campfire_log (16x16): 48 de 256 pixels transparentes (19%)
+  comparacao: minecraft:block/soul_campfire tem render_type declarado? nao; no vanilla ela recebe cutout pelo mapa interno ItemBlockRenderTypes, que so vale para blocos do proprio jogo
+  RESULTADO: FALHOU
+    - helheim:return_brazier: usa texturas com pixels transparentes (['minecraft:block/campfire_log', 'minecraft:block/soul_campfire_fire']) mas renderiza na camada solid: fundo opaco
+    - helheim:return_brazier: camada minecraft:solid, esperado minecraft:cutout

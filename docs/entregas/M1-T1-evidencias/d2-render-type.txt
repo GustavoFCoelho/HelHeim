@@ -1,0 +1,11 @@
+  JAR do mod: D:\Git\Helheim\build\libs\helheim-1.21.1-0.1.1.jar
+  JAR do vanilla: D:\Git\Helheim\testenv\ref\vanilla-1.21.1\client-1.21.1.jar
+  bloco helheim:return_brazier  (assets/helheim/blockstates/return_brazier.json, 1 variante(s) de modelo)
+    modelo helheim:block/return_brazier
+      cadeia de pais: mod:helheim:block/return_brazier -> vanilla:minecraft:block/soul_campfire -> vanilla:minecraft:block/template_campfire -> vanilla:minecraft:block/block
+      render_type: minecraft:cutout (declarado em helheim:block/return_brazier)
+      textura #fire        minecraft:block/soul_campfire_fire (16x128): 1049 de 2048 pixels transparentes (51%)
+      textura #lit_log     minecraft:block/soul_campfire_log_lit (16x64): 0 de 1024 pixels transparentes (0%)
+      textura #log         minecraft:block/campfire_log (16x16): 48 de 256 pixels transparentes (19%)
+  comparacao: minecraft:block/soul_campfire tem render_type declarado? nao; no vanilla ela recebe cutout pelo mapa interno ItemBlockRenderTypes, que so vale para blocos do proprio jogo
+  RESULTADO: OK (1 blockstate(s), 1 modelo(s) conferidos)

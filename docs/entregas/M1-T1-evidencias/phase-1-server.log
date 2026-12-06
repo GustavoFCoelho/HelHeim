@@ -1,0 +1,98 @@
+[04dez.2026 20:04:51.058] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeserver, --fml.neoForgeVersion, 21.1.268, --fml.fmlVersion, 4.0.45, --fml.mcVersion, 1.21.1, --fml.neoFormVersion, 20240808.144430, nogui]
+[04dez.2026 20:04:51.060] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: JVM identified as Eclipse Adoptium OpenJDK 64-Bit Server VM 21.0.11+10-LTS
+[04dez.2026 20:04:51.061] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher 11.0.5+main.901c6ea8 starting: java version 21.0.11 by Eclipse Adoptium; OS Windows 10 arch amd64 version 10.0
+[04dez.2026 20:04:51.256] [main/INFO] [net.neoforged.fml.loading.ImmediateWindowHandler/]: ImmediateWindowProvider not loading because launch target is forgeserver
+[04dez.2026 20:04:51.290] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.7 Source=union:/D:/Git/Helheim/testenv/server-m1t1/libraries/net/fabricmc/sponge-mixin/0.16.4+mixin.0.8.7/sponge-mixin-0.16.4+mixin.0.8.7.jar%2373!/ Service=ModLauncher Env=SERVER
+[04dez.2026 20:04:51.501] [main/INFO] [net.neoforged.fml.loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "server-1.21.1-20240808.144430-srg.jar" [locator: production server provider +net.neoforged:neoforge:21.1.268:server]
+[04dez.2026 20:04:51.518] [main/INFO] [net.neoforged.fml.loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "neoforge-21.1.268-universal.jar" [locator: PathBasedLocator[name=neoforge, paths=[libraries\net\neoforged\neoforge\21.1.268\neoforge-21.1.268-universal.jar]], reader: mod manifest]
+[04dez.2026 20:04:51.524] [main/INFO] [net.neoforged.fml.loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "helheim-1.21.1-0.1.1.jar" [locator: {mods folder locator at D:\Git\Helheim\testenv\server-m1t1\mods}, reader: mod manifest]
+[04dez.2026 20:04:51.527] [main/INFO] [net.neoforged.fml.loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "helheim-testharness-1.21.1-0.1.1.jar" [locator: {mods folder locator at D:\Git\Helheim\testenv\server-m1t1\mods}, reader: mod manifest]
+[04dez.2026 20:04:51.609] [main/INFO] [net.neoforged.fml.loading.moddiscovery.locators.JarInJarDependencyLocator/]: Found 2 dependencies adding them to mods collection
+[04dez.2026 20:04:51.610] [main/INFO] [net.neoforged.fml.loading.moddiscovery.ModDiscoverer/SCAN]: Found gamelibrary file "mixinextras-neoforge-0.5.5.jar" [parent: neoforge-21.1.268-universal.jar, locator: jarinjar, reader: mod manifest]
+[04dez.2026 20:04:51.610] [main/INFO] [net.neoforged.fml.loading.moddiscovery.ModDiscoverer/SCAN]: Found library file "net.neoforged.neoforge-coremods-21.1.268.jar" [parent: neoforge-21.1.268-universal.jar, locator: jarinjar, reader: mod manifest]
+[04dez.2026 20:04:51.611] [main/INFO] [net.neoforged.fml.loading.moddiscovery.ModDiscoverer/]: 
+     Mod List:
+		Name Version (Mod Id)
+
+		Helheim Test Harness 0.1.1 (helheim_harness)
+		Helheim — A Estrada dos Mortos 0.1.1 (helheim)
+		Minecraft 1.21.1 (minecraft)
+		NeoForge 21.1.268 (neoforge)
+[04dez.2026 20:04:51.884] [main/INFO] [cpw.mods.modlauncher.LaunchServiceHandler/MODLAUNCHER]: Launching target 'forgeserver' with arguments [nogui]
+[04dez.2026 20:04:52.601] [main/WARN] [oshi.util.platform.windows.PerfDataUtil/]: Failed to add PDH Counter: \Paging File(_Total)\% Usage, Error code: 0xC0000BB8
+[04dez.2026 20:04:52.601] [main/WARN] [oshi.util.platform.windows.PerfCounterQueryHandler/]: Failed to add counter for PDH counter: \Paging File(_Total)\% Usage
+[04dez.2026 20:04:52.602] [main/WARN] [oshi.util.platform.windows.PerfCounterQuery/]: Disabling further attempts to query Paging File.
+[04dez.2026 20:04:53.407] [main/WARN] [oshi.util.platform.windows.WmiQueryHandler/]: COM exception: Invalid Query: SELECT PERCENTUSAGE FROM Win32_PerfRawData_PerfOS_PagingFile
+[04dez.2026 20:04:53.443] [main/INFO] [MixinExtras|Service/]: Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.5).
+[04dez.2026 20:04:56.608] [modloading-worker-0/INFO] [net.neoforged.neoforge.common.NeoForgeMod/NEOFORGE-MOD]: NeoForge mod loading, version 21.1.268, for MC 1.21.1
+[04dez.2026 20:04:56.615] [modloading-worker-0/INFO] [Helheim/]: Helheim 0.1.1 carregado (Minecraft 1.21.1, NeoForge 21.1.x)
+[04dez.2026 20:04:56.876] [main/INFO] [com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService/]: Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, name=PROD]
+[04dez.2026 20:04:56.904] [main/WARN] [net.minecraft.server.packs.VanillaPackResourcesBuilder/]: Assets URL 'union:/D:/Git/Helheim/testenv/server-m1t1/libraries/net/minecraft/server/1.21.1-20240808.144430/server-1.21.1-20240808.144430-srg.jar%23119!/assets/.mcassetsroot' uses unexpected schema
+[04dez.2026 20:04:56.905] [main/WARN] [net.minecraft.server.packs.VanillaPackResourcesBuilder/]: Assets URL 'union:/D:/Git/Helheim/testenv/server-m1t1/libraries/net/minecraft/server/1.21.1-20240808.144430/server-1.21.1-20240808.144430-srg.jar%23119!/data/.mcassetsroot' uses unexpected schema
+[04dez.2026 20:04:57.327] [main/INFO] [net.minecraft.server.Main/]: No existing world data, creating new world
+[04dez.2026 20:04:57.806] [main/INFO] [net.minecraft.world.item.crafting.RecipeManager/]: Loaded 1290 recipes
+[04dez.2026 20:04:57.931] [main/INFO] [net.minecraft.advancements.AdvancementTree/]: Loaded 1399 advancements
+[04dez.2026 20:04:58.264] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Starting minecraft server version 1.21.1
+[04dez.2026 20:04:58.264] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Loading properties
+[04dez.2026 20:04:58.265] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Default game type: SURVIVAL
+[04dez.2026 20:04:58.265] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Generating keypair
+[04dez.2026 20:04:58.387] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Starting Minecraft server on *:25599
+[04dez.2026 20:04:58.427] [Server thread/INFO] [net.minecraft.server.network.ServerConnectionListener/]: Using default channel type
+[04dez.2026 20:04:58.457] [Server thread/WARN] [net.minecraft.server.dedicated.DedicatedServer/]: **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[04dez.2026 20:04:58.457] [Server thread/WARN] [net.minecraft.server.dedicated.DedicatedServer/]: The server will make no attempt to authenticate usernames. Beware.
+[04dez.2026 20:04:58.457] [Server thread/WARN] [net.minecraft.server.dedicated.DedicatedServer/]: While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
+[04dez.2026 20:04:58.457] [Server thread/WARN] [net.minecraft.server.dedicated.DedicatedServer/]: To change this, set "online-mode" to "true" in the server.properties file.
+[04dez.2026 20:04:58.488] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Preparing level "world"
+[04dez.2026 20:05:00.139] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Preparing start region for dimension minecraft:overworld
+[04dez.2026 20:05:00.153] [Worker-Main-2/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Preparing spawn area: 2%
+[04dez.2026 20:05:00.642] [Worker-Main-1/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Preparing spawn area: 2%
+[04dez.2026 20:05:01.145] [Worker-Main-7/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Preparing spawn area: 18%
+[04dez.2026 20:05:01.643] [Worker-Main-3/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Preparing spawn area: 51%
+[04dez.2026 20:05:02.023] [Server thread/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Time elapsed: 1884 ms
+[04dez.2026 20:05:02.024] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Done (3.555s)! For help, type "help"
+[04dez.2026 20:05:02.045] [Server thread/INFO] [net.neoforged.neoforge.server.permission.PermissionAPI/]: Successfully initialized permission handler neoforge:default_handler
+[04dez.2026 20:05:02.046] [Server thread/INFO] [HXT/]: [HXT] ===== fase 1 iniciada: servidor 1.21.1 world =====
+[04dez.2026 20:05:02.084] [Server thread/INFO] [HXT/]: [HXT] [PASS] A2.1 fogueira das almas 1 acesa no Overworld fogueira 1 em (160, 63, -64) (Overworld), bloco Block{minecraft:soul_campfire}[facing=north,lit=true,signal_fire=false,waterlogged=false]
+[04dez.2026 20:05:02.650] [Server thread/INFO] [net.minecraft.server.players.PlayerList/]: Hx_JogadorA[embedded] logged in with entity id 19 at (133.5, 65.0, -88.5)
+[04dez.2026 20:05:02.729] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Hx_JogadorA joined the game
+[04dez.2026 20:05:02.736] [Server thread/INFO] [HXT/]: [HXT] [PASS] A2.2 jogador A entra em sobrevivencia com inventario conhecido UUID 27dcaa80-2af2-35d8-944d-9d1c86420fc7; modo survival; a 2 blocos ao sul da fogueira 1; inventario: 0:diamond_pickaxex1{Picareta de A} | 1:iron_swordx1{Espada de A} | 2:oak_planksx32 | 3:ender_pearlx3 | 4:emerald_blockx10 | 5:golden_applex2 | 6:cooked_beefx16 | 7:torchx8 | 9:cobblestonex64 | 10:ender_pearlx5 | 11:arrowx24 | 36:iron_helmetx1 | 37:iron_chestplatex1 | 38:iron_leggingsx1 | 39:iron_bootsx1 | 40:shieldx1
+[04dez.2026 20:05:02.758] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Hx_JogadorA has made the advancement [Suit Up]
+[04dez.2026 20:05:02.762] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Hx_JogadorA has made the advancement [Stone Age]
+[04dez.2026 20:05:03.213] [Server thread/INFO] [HXT/]: [HXT] [PASS] A2.3 jogador A usa a perola do End na fogueira das almas 1 clique em MutableBlockPos{x=160, y=63, z=-64} face up em (160,500, 63,438, -63,439); partiu de minecraft:overworld (160,500, 63,000, -61,500)
+[04dez.2026 20:05:03.583] [Server thread/INFO] [Helheim/]: Abrigo do Limiar construído em BlockPos{x=8, y=63, z=8}
+[04dez.2026 20:05:03.590] [Server thread/INFO] [Helheim/]: Hx_JogadorA atravessou para Helheim: origem minecraft:overworld BlockPos{x=160, y=63, z=-64} -> abrigo BlockPos{x=8, y=63, z=8}
+[04dez.2026 20:05:04.757] [Server thread/INFO] [HXT/]: [HXT] [PASS] A2.4 A chega vivo e em seguranca ao abrigo em Helheim, preservando o inventario esperado A em helheim:helheim (8,500, 63,000, 9,500) (abrigo: piso (8, 63, 8), pira (8, 63, 6)); vivo, sem dano, vida 20.0; perolas restantes 7; vinculo de retorno = fogueira em (160, 63, -64)
+[04dez.2026 20:05:04.808] [Server thread/INFO] [HXT/]: [HXT] [PASS] A3.1 jogador A coloca um bloco identificavel junto ao abrigo A usa o bloco de esmeralda sobre o piso da varanda, em MutableBlockPos{x=9, y=62, z=13} face up em (9,230, 63,000, 13,230) (piso do abrigo (8, 63, 8))
+[04dez.2026 20:05:05.373] [Server thread/INFO] [HXT/]: [HXT] [PASS] A3.2 bloco marcador fixado junto ao abrigo bloco de esmeralda em (9, 63, 13), na varanda em frente a porta; assinatura do abrigo 968935432
+[04dez.2026 20:05:05.420] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[04dez.2026 20:05:05.466] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/helheim:helheim
+[04dez.2026 20:05:05.708] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[04dez.2026 20:05:05.714] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[04dez.2026 20:05:05.724] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (world): All chunks are saved
+[04dez.2026 20:05:05.724] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (helheim): All chunks are saved
+[04dez.2026 20:05:05.724] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[04dez.2026 20:05:05.724] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[04dez.2026 20:05:05.724] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage: All dimensions are saved
+[04dez.2026 20:05:05.727] [Server thread/INFO] [HXT/]: [HXT] [PASS] A3.3 salvar com o jogador A ainda em Helheim e encerrar o servidor A permanece em Helheim em (8,500, 63,000, 12,500); A desconectou (mesmo caminho de uma saida real, que grava o playerdata); save-all concluido. Em disco: playerdata 1391 bytes; regiao r.0.0.mca de Helheim 495972 bytes; dados do abrigo 87 bytes
+[04dez.2026 20:05:05.730] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[04dez.2026 20:05:05.740] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/helheim:helheim
+[04dez.2026 20:05:05.786] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[04dez.2026 20:05:05.789] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[04dez.2026 20:05:05.796] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (world): All chunks are saved
+[04dez.2026 20:05:05.796] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (helheim): All chunks are saved
+[04dez.2026 20:05:05.796] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[04dez.2026 20:05:05.797] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[04dez.2026 20:05:05.797] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage: All dimensions are saved
+[04dez.2026 20:05:05.797] [Server thread/INFO] [HXT/]: [HXT] ===== fase 1 encerrada: APROVADA (7 verificacoes, 0 falhas) =====
+[04dez.2026 20:05:05.798] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Stopping server
+[04dez.2026 20:05:05.799] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving players
+[04dez.2026 20:05:05.799] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving worlds
+[04dez.2026 20:05:06.058] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[04dez.2026 20:05:06.204] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/helheim:helheim
+[04dez.2026 20:05:06.216] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[04dez.2026 20:05:06.219] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[04dez.2026 20:05:06.226] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (world): All chunks are saved
+[04dez.2026 20:05:06.226] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (helheim): All chunks are saved
+[04dez.2026 20:05:06.226] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[04dez.2026 20:05:06.226] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[04dez.2026 20:05:06.226] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage: All dimensions are saved

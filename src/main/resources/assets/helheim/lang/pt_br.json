@@ -1,0 +1,19 @@
+{
+  "block.helheim.return_brazier": "Pira de Retorno",
+  "biome.helheim.threshold": "Limiar de Helheim",
+  "message.helheim.crossing": "A pira aceita a pérola. A travessia começa.",
+  "message.helheim.crossing.no_dimension": "Este mundo não possui Helheim (foi criado sem o mod). A pérola foi devolvida.",
+  "message.helheim.crossing.failed": "O abrigo não conseguiu receber você. A pérola foi devolvida.",
+  "message.helheim.arrived": "Você chegou a Helheim. Para voltar à sua fogueira das almas, use a Pira de Retorno com a mão principal vazia.",
+  "message.helheim.returning": "A pira fria devolve você ao caminho das almas...",
+  "message.helheim.returned": "Você voltou à fogueira das almas de onde partiu.",
+  "message.helheim.returned.no_anchor": "A pira não guarda um caminho de volta para você. Você foi levado ao ponto de renascimento do mundo.",
+  "message.helheim.returned.origin_lost": "A fogueira de origem não consegue mais receber você. Você foi levado ao ponto de renascimento do mundo.",
+  "message.helheim.return_brazier.hand_not_empty": "A Pira de Retorno só responde com a mão principal vazia. Agachado, você pode construir apoiado nela.",
+  "command.helheim.info.player": "%s: dimensão %s, posição (%.1f, %.1f, %.1f), modo %s",
+  "command.helheim.info.anchor": "Vínculo de retorno: fogueira das almas em %s (%d, %d, %d)",
+  "command.helheim.info.no_anchor": "Vínculo de retorno: nenhum (ainda não atravessou).",
+  "command.helheim.info.shelter": "Abrigo do Limiar: construído, piso (%s), pira (%s), chegada (%s)",
+  "command.helheim.info.shelter_none": "Abrigo do Limiar: ainda não construído (surge na primeira travessia).",
+  "command.helheim.info.no_dimension": "Este mundo não possui a dimensão Helheim."
+}

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=south": {
+      "model": "helheim:block/return_brazier"
+    },
+    "facing=west": {
+      "model": "helheim:block/return_brazier",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "helheim:block/return_brazier",
+      "y": 180
+    },
+    "facing=east": {
+      "model": "helheim:block/return_brazier",
+      "y": 270
+    }
+  }
+}

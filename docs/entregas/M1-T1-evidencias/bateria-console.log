@@ -1,0 +1,177 @@
+
+==> A1: build limpo (gradlew clean :testharness:clean build :testharness:build)
+    BUILD SUCCESSFUL in 7s
+
+==> A1: JAR versionado
+    D:\Git\Helheim\build\libs\helheim-1.21.1-0.1.1.jar
+    tamanho 45980 bytes; sha256 b2b3325530ab52058cf93f154f463797fa3652af4ee5c664e86951b477d4ad6b
+
+==> D2: camada de renderizacao da Pira de Retorno nos recursos do JAR
+      JAR do mod: D:\Git\Helheim\build\libs\helheim-1.21.1-0.1.1.jar
+      JAR do vanilla: D:\Git\Helheim\testenv\ref\vanilla-1.21.1\client-1.21.1.jar
+      bloco helheim:return_brazier  (assets/helheim/blockstates/return_brazier.json, 1 variante(s) de modelo)
+        modelo helheim:block/return_brazier
+          cadeia de pais: mod:helheim:block/return_brazier -> vanilla:minecraft:block/soul_campfire -> vanilla:minecraft:block/template_campfire -> vanilla:minecraft:block/block
+          render_type: minecraft:cutout (declarado em helheim:block/return_brazier)
+          textura #fire        minecraft:block/soul_campfire_fire (16x128): 1049 de 2048 pixels transparentes (51%)
+          textura #lit_log     minecraft:block/soul_campfire_log_lit (16x64): 0 de 1024 pixels transparentes (0%)
+          textura #log         minecraft:block/campfire_log (16x16): 48 de 256 pixels transparentes (19%)
+      comparacao: minecraft:block/soul_campfire tem render_type declarado? nao; no vanilla ela recebe cutout pelo mapa interno ItemBlockRenderTypes, que so vale para blocos do proprio jogo
+      RESULTADO: OK (1 blockstate(s), 1 modelo(s) conferidos)
+
+==> D2 (controle negativo): o blockstate como na Rodada 1 e reprovado pelo validador
+          render_type: nenhum modelo da cadeia declara -> padrao do NeoForge para bloco fora do mapa do vanilla: solid
+      comparacao: minecraft:block/soul_campfire tem render_type declarado? nao; no vanilla ela recebe cutout pelo mapa interno ItemBlockRenderTypes, que so vale para blocos do proprio jogo
+      RESULTADO: FALHOU
+        - helheim:return_brazier: usa texturas com pixels transparentes (['minecraft:block/campfire_log', 'minecraft:block/soul_campfire_fire']) mas renderiza na camada solid: fundo opaco
+        - helheim:return_brazier: camada minecraft:solid, esperado minecraft:cutout
+    servidor: D:\Git\Helheim\testenv\server-m1t1
+    NeoForge neoforge-21.1.268-server.jar; Minecraft 1.21.1; Java 21.0.11
+
+==> Mundo de teste novo em D:\Git\Helheim\testenv\server-m1t1\world (seed fixa 'helheim-m1t1')
+    mods/: helheim-1.21.1-0.1.1.jar, helheim-testharness-1.21.1-0.1.1.jar
+
+==> Fase 1 (processo novo do servidor): A2 e A3 - travessia, bloco marcador, salvar e encerrar o servidor com A ainda em Helheim
+    PID do processo: 31412; iniciado as 20:04:50.041
+    processo encerrado: True; codigo de saida 0; as 20:05:06.660 (duracao 17 s)
+
+==> Comprovacao do reinicio real: o processo da fase 1 ja nao existe mais
+    em disco: D:\Git\Helheim\testenv\server-m1t1\world\playerdata\27dcaa80-2af2-35d8-944d-9d1c86420fc7.dat (1391 bytes, gravado 20:05:05.411)
+    em disco: D:\Git\Helheim\testenv\server-m1t1\world\DIMENSIONS\helheim\helheim\region\r.0.0.mca (1429504 bytes, gravado 20:05:06.250)
+    em disco: D:\Git\Helheim\testenv\server-m1t1\world\DIMENSIONS\helheim\helheim\data\helheim_shelter.dat (87 bytes, gravado 20:05:05.473)
+    conteudo do playerdata de A gravado na fase 1 (lido direto do arquivo, sem o servidor):
+          jogador: Hx_JogadorA
+          UUID offline: 27dcaa80-2af2-35d8-944d-9d1c86420fc7
+          arquivo: D:\Git\Helheim\testenv\server-m1t1\world\playerdata\27dcaa80-2af2-35d8-944d-9d1c86420fc7.dat (1391 bytes)
+          Dimension: helheim:helheim
+          Pos: (8.500, 63.000, 12.500)
+          Health: 20.0
+          playerGameType: 0 (0 = sobrevivencia)
+          Rotation (yaw, pitch): [-45.0, 57.50151443481445]
+          Inventory:
+            slot   0               : minecraft:diamond_pickaxe    x1  "Picareta de A"
+            slot   1               : minecraft:iron_sword         x1  "Espada de A"
+            slot   2               : minecraft:oak_planks         x32 
+            slot   3               : minecraft:ender_pearl        x2  
+            slot   4               : minecraft:emerald_block      x9  
+            slot   5               : minecraft:golden_apple       x2  
+            slot   6               : minecraft:cooked_beef        x16 
+            slot   7               : minecraft:torch              x8  
+            slot   9               : minecraft:cobblestone        x64 
+            slot  10               : minecraft:ender_pearl        x5  
+            slot  11               : minecraft:arrow              x24 
+            slot 100               : minecraft:iron_helmet        x1  
+            slot 101               : minecraft:iron_chestplate    x1  
+            slot 102               : minecraft:iron_leggings      x1  
+            slot 103               : minecraft:iron_boots         x1  
+            slot 150 (mao secundaria): minecraft:shield             x1  
+          neoforge:attachments (anexos persistentes do NeoForge): {'helheim:return_anchor': {'campfire': [160, 63, -64], 'dimension': 'minecraft:overworld'}}
+          arquivo: D:\Git\Helheim\testenv\server-m1t1\world\DIMENSIONS\helheim\helheim\data\helheim_shelter.dat (87 bytes)
+          {'data': {'Shelters': [{'Pos': [8, 63, 8], 'Key': 0}]}, 'DataVersion': 3955}
+    bloco do chunk de Helheim gravado na fase 1 (lido do arquivo de regiao r.0.0.mca, sem o servidor):
+          arquivo: D:\Git\Helheim\testenv\server-m1t1\world\DIMENSIONS\helheim\helheim\region\r.0.0.mca (1429504 bytes)
+          chunk (0, 0): status minecraft:full, DataVersion 3955, 24 secoes
+          bloco em (8, 63, 6): helheim:return_brazier
+          bloco em (9, 63, 13): minecraft:emerald_block
+          bloco em (8, 62, 9): minecraft:polished_blackstone
+          corte y=63, caixa 3,3,15,15:
+             z=3 |.............|
+        (cortes e contagem de blocos salvos em phase-1-helheim-chunk-on-disk.txt)
+
+==> Fase 2 (processo novo do servidor): A3 (apos reiniciar), A4, A5, A6 e A7
+    PID do processo: 32832; iniciado as 20:05:06.928
+    processo encerrado: True; codigo de saida 0; as 20:06:10.261 (duracao 63 s)
+
+==> Comprovacao do reinicio real: PIDs e horarios dos dois processos
+    fase 1: PID 31412, de 20:04:50.041 a 20:05:06.660, exit 0
+    fase 2: PID 32832, de 20:05:06.928 a 20:06:10.261, exit 0
+
+==> Resultados
+    [PASS] A2.1 fogueira das almas 1 acesa no Overworld fogueira 1 em (160, 63, -64) (Overworld), bloco Block{minecraft:soul_campfire}[facing=north,lit=true,signal_fire=false,waterlogged=false]
+    [PASS] A2.2 jogador A entra em sobrevivencia com inventario conhecido UUID 27dcaa80-2af2-35d8-944d-9d1c86420fc7; modo survival; a 2 blocos ao sul da fogueira 1; inventario: 0:diamond_pickaxex1{Picareta de A} | 1:iron_swordx1{Espada de A} | 2:oak_planksx32 | 3:ender_pearlx3 | 4:emerald_blockx10 | 5:golden_applex2 | 6:cooked_beefx16 | 7:torchx8 | 9:cobblestonex64 | 10:ender_pearlx5 | 11:arrowx24 | 36:iron_helmetx1 | 37:iron_chestplatex1 | 38:iron_leggingsx1 | 39:iron_bootsx1 | 40:shieldx1
+    [PASS] A2.3 jogador A usa a perola do End na fogueira das almas 1 clique em MutableBlockPos{x=160, y=63, z=-64} face up em (160,500, 63,438, -63,439); partiu de minecraft:overworld (160,500, 63,000, -61,500)
+    [PASS] A2.4 A chega vivo e em seguranca ao abrigo em Helheim, preservando o inventario esperado A em helheim:helheim (8,500, 63,000, 9,500) (abrigo: piso (8, 63, 8), pira (8, 63, 6)); vivo, sem dano, vida 20.0; perolas restantes 7; vinculo de retorno = fogueira em (160, 63, -64)
+    [PASS] A3.1 jogador A coloca um bloco identificavel junto ao abrigo A usa o bloco de esmeralda sobre o piso da varanda, em MutableBlockPos{x=9, y=62, z=13} face up em (9,230, 63,000, 13,230) (piso do abrigo (8, 63, 8))
+    [PASS] A3.2 bloco marcador fixado junto ao abrigo bloco de esmeralda em (9, 63, 13), na varanda em frente a porta; assinatura do abrigo 968935432
+    [PASS] A3.3 salvar com o jogador A ainda em Helheim e encerrar o servidor A permanece em Helheim em (8,500, 63,000, 12,500); A desconectou (mesmo caminho de uma saida real, que grava o playerdata); save-all concluido. Em disco: playerdata 1391 bytes; regiao r.0.0.mca de Helheim 495972 bytes; dados do abrigo 87 bytes
+    SCENARIO PASSED
+    [PASS] A3.4 estado gravado pela fase 1 recuperado A estava em (8,500, 63,000, 12,500) (Helheim); bloco marcador em (9, 63, 13); fogueira 1 em (160, 63, -64); assinatura do abrigo 968935432
+    [PASS] A3.5 jogador A reconecta ao servidor reiniciado login de A (UUID 27dcaa80-2af2-35d8-944d-9d1c86420fc7) pelo pipeline real: helheim:helheim (8,500, 63,000, 12,500); modo survival
+    [PASS] A3.6 apos o reinicio: posicao segura em Helheim, inventario, bloco marcador e vinculo preservados A recarregou em helheim:helheim (8,500, 63,000, 12,500) (desvio 0,0000 do ponto salvo), em posicao segura; inventario identico ao salvo; bloco de esmeralda preservado em (9, 63, 13); vinculo de retorno preservado (fogueira 1 (160, 63, -64))
+    [PASS] A4.1 jogador A vai da porta ate junto da Pira de Retorno A em helheim:helheim (8,500, 63,000, 9,500), de frente para a pira (8, 63, 6)
+    [PASS] D1.a.1 (D1) mao principal com a picareta, mao secundaria vazia: clique na pira segurando picareta de diamante na mao principal, mao secundaria vazia: clique em MutableBlockPos{x=8, y=63, z=6} face up em (8,500, 63,438, 6,592) (fluxo do cliente: bloco, depois item, depois a outra mao)
+    [PASS] D1.a.2 (D1) a pira nao leva A a lugar algum e exibe a dica segurando picareta na mao principal, sem nada na secundaria: A segue em Helheim helheim:helheim (8,500, 63,000, 9,500); nenhuma travessia; dica de mao ocupada exibida
+    [PASS] D1.b.1 (D1) mao principal com um bloco colocavel, mao secundaria vazia: clique na pira segurando bloco de esmeralda na mao principal, mao secundaria vazia: clique em MutableBlockPos{x=8, y=63, z=6} face up em (8,500, 63,438, 6,592) (fluxo do cliente: bloco, depois item, depois a outra mao); esmeraldas no momento do clique: 9
+    [PASS] D1.b.2 (D1) nenhum bloco e colocado apoiado na pira segurando bloco de esmeralda na mao principal: A segue em Helheim helheim:helheim (8,500, 63,000, 9,500); nenhuma travessia; dica de mao ocupada exibida; nenhum bloco colocado sobre ou ao lado da pira; esmeraldas inalteradas (9)
+    [PASS] D1.c.1 (D1) mao principal com uma perola do End, mao secundaria vazia: clique na pira segurando perola do End na mao principal, mao secundaria vazia: clique em MutableBlockPos{x=8, y=63, z=6} face up em (8,500, 63,438, 6,592) (fluxo do cliente: bloco, depois item, depois a outra mao)
+    [PASS] D1.c.2 (D1) a perola nao e arremessada nem gasta segurando perola do End na mao principal: A segue em Helheim helheim:helheim (8,500, 63,000, 9,500); nenhuma travessia; dica de mao ocupada exibida; nenhuma perola arremessada; perolas inalteradas (7)
+    [PASS] D1.c3.1 (D1) mao principal com comida, mao secundaria vazia: clique na pira segurando bife assado na mao principal, mao secundaria vazia: clique em MutableBlockPos{x=8, y=63, z=6} face up em (8,500, 63,438, 6,592) (fluxo do cliente: bloco, depois item, depois a outra mao)
+    [PASS] D1.c3.2 (D1) A nao comeca a comer segurando bife assado na mao principal: A segue em Helheim helheim:helheim (8,500, 63,000, 9,500); nenhuma travessia; dica de mao ocupada exibida; A nao esta usando o item; bifes inalterados (16)
+    [PASS] D1.d.1 (D1) item nas duas maos: clique na pira segurando picareta na mao principal e escudo na secundaria: clique em MutableBlockPos{x=8, y=63, z=6} face up em (8,500, 63,438, 6,592) (fluxo do cliente: bloco, depois item, depois a outra mao)
+    [PASS] D1.d.2 (D1) a pira nao leva A a lugar algum e exibe a dica segurando picareta na mao principal e escudo na secundaria: A segue em Helheim helheim:helheim (8,500, 63,000, 9,500); nenhuma travessia; dica de mao ocupada exibida
+    [PASS] D1.e.1 (D1) agachado, com um bloco na mao principal: clique na pira agachado, clique na face superior da pira em MutableBlockPos{x=8, y=63, z=6} face up em (8,500, 63,438, 6,592): bloco de esmeralda colocado em (8, 64, 6)
+    [PASS] D1.e.2 (D1) o bloco e retirado e a pira segue no lugar bloco de teste removido; pira no lugar; A nunca saiu de Helheim nos cliques de guarda; inventario consistente (esmeraldas 8)
+    [PASS] A4.2 (i) mao principal vazia com escudo na secundaria: a pira responde clique em MutableBlockPos{x=8, y=63, z=6} face up em (8,500, 63,438, 6,592)
+    [PASS] A4.3 A retorna em seguranca para junto da fogueira das almas 1, com inventario intacto A em minecraft:overworld (160,500, 63,000, -64,500), a 1,0 blocos da fogueira (160, 63, -64); vivo, sem dano, vida 20.0; inventario identico ao de antes do retorno
+    [PASS] D3.a.1 (D3a) dois cliques com a perola na fogueira 1, dentro do mesmo tick A com 7 perolas; 2 cliques em MutableBlockPos{x=160, y=63, z=-64} face up em (160,500, 63,438, -63,439) no mesmo tick; logo depois dos cliques: 7 perolas, A ainda em minecraft:overworld (160,500, 63,000, -61,500)
+    [PASS] D3.a.2 (D3a) uma unica travessia e uma unica perola gasta A em helheim:helheim (8,500, 63,000, 9,500) (abrigo: piso (8, 63, 8), pira (8, 63, 6)); vivo, sem dano, vida 20.0; perolas restantes 6; vinculo de retorno = fogueira em (160, 63, -64) | exatamente uma mudanca de dimensao
+    [PASS] D3.a.3 (D3a) A volta Hx_JogadorA acionou a pira com a mao principal vazia em MutableBlockPos{x=8, y=63, z=6} face up em (8,500, 63,438, 6,592)
+    [PASS] D3.a.4 (D3a) A de volta junto da fogueira 1 A em minecraft:overworld (160,500, 63,000, -64,500), a 1,0 blocos da fogueira (160, 63, -64); vivo, sem dano, vida 20.0; inventario identico ao de antes do retorno
+    [PASS] D3.a2.1 (D3a) jogador D clica na fogueira e sai do jogo dentro do mesmo tick D (UUID 4c4815c0-bd65-3cbd-92a8-3ae14212e3b9), com 3 perolas, clicou em MutableBlockPos{x=160, y=63, z=-64} face up em (160,500, 63,438, -63,439) e foi desconectado no mesmo tick, antes da travessia
+    [PASS] D3.a2.2 (D3a) a travessia nao aconteceu e nada se perdeu: o playerdata em disco tem as 3 perolas playerdata de D em disco: dimensao minecraft:overworld, 3 perolas (nada foi gasto)
+    [PASS] D3.a2.3 (D3a) D reconecta no Overworld com as 3 perolas D reconectou em minecraft:overworld (160,500, 63,000, -61,500) com 3 perolas e saiu do teste
+    [PASS] A5.1 fogueira das almas 2 acesa em coordenadas distintas fogueira 2 em (112, 69, -56), a 49 blocos da fogueira 1 (160, 63, -64); A segue no Overworld em minecraft:overworld (160,500, 63,000, -64,500)
+    [PASS] A5.2 jogador B entra depois, pela fogueira 2, com uma unica perola UUID 80328c48-d714-354f-b2dd-b02eb3f10778; modo survival; inventario: 0:diamond_pickaxex1{Picareta de B} | 1:iron_swordx1{Espada de B} | 2:oak_planksx32 | 3:ender_pearlx1 | 4:emerald_blockx10 | 5:golden_applex2 | 6:cooked_beefx16 | 7:torchx8 | 9:cobblestonex64 | 11:arrowx24 | 36:iron_helmetx1 | 37:iron_chestplatex1 | 38:iron_leggingsx1 | 39:iron_bootsx1 | 40:shieldx1
+    [PASS] A5.3 jogador B usa a unica perola na fogueira 2 clique em MutableBlockPos{x=112, y=69, z=-56} face up em (112,500, 69,438, -55,439); partiu de minecraft:overworld (112,500, 69,000, -53,500) (unica perola de B)
+    [PASS] A5.4 B chega em seguranca ao abrigo; o retorno e as modificacoes de A nao sao tocados B em helheim:helheim (8,500, 63,000, 9,500) (abrigo: piso (8, 63, 8), pira (8, 63, 6)); vivo, sem dano, vida 20.0; perolas restantes 0; vinculo de retorno = fogueira em (112, 69, -56) | B ficou sem nenhuma perola | A segue no Overworld em minecraft:overworld (160,500, 63,000, -64,500) com o vinculo de retorno na fogueira 1 (160, 63, -64); bloco marcador intacto
+    [PASS] A5.5 B vai ate a Pira de Retorno e aciona com a mao vazia Hx_JogadorB acionou a pira com a mao principal vazia em MutableBlockPos{x=8, y=63, z=6} face up em (8,500, 63,438, 6,592)
+    [PASS] A5.6 B retorna em seguranca a fogueira 2; vinculo e bloco de A intactos B em minecraft:overworld (112,500, 69,000, -56,500), a 1,0 blocos da fogueira (112, 69, -56); vivo, sem dano, vida 20.0; inventario identico ao de antes do retorno | vinculo de A segue na fogueira 1 (160, 63, -64); bloco marcador intacto
+    [PASS] A5.7 (extra) jogador B atravessa pela mesma fogueira 1 usada por A B recebeu uma perola e foi ate a fogueira 1 (160, 63, -64): minecraft:overworld (160,500, 63,000, -61,500)
+    [PASS] A5.8 (extra) B usa a perola na fogueira 1 clique em MutableBlockPos{x=160, y=63, z=-64} face up em (160,500, 63,438, -63,439); partiu de minecraft:overworld (160,500, 63,000, -61,500)
+    [PASS] A5.9 (extra) B chega ao abrigo B em helheim:helheim (8,500, 63,000, 9,500) (abrigo: piso (8, 63, 8), pira (8, 63, 6)); vivo, sem dano, vida 20.0; perolas restantes 0; vinculo de retorno = fogueira em (160, 63, -64)
+    [PASS] A5.10 (extra) B aciona a pira Hx_JogadorB acionou a pira com a mao principal vazia em MutableBlockPos{x=8, y=63, z=6} face up em (8,500, 63,438, 6,592)
+    [PASS] A5.11 (extra) B retorna a fogueira 1; nada de A foi tocado B em minecraft:overworld (160,500, 63,000, -62,500), a 1,0 blocos da fogueira (160, 63, -64); vivo, sem dano, vida 20.0; inventario identico ao de antes do retorno | vinculo de A segue na fogueira 1; bloco marcador intacto
+    [PASS] L1.1 (A5) jogador A entra em Helheim pela fogueira 1, para ficar clique em MutableBlockPos{x=160, y=63, z=-64} face up em (160,500, 63,438, -63,439); partiu de minecraft:overworld (160,500, 63,000, -61,500)
+    [PASS] L1.2 (A5) A chega ao abrigo e fica parado no ponto de chegada A em helheim:helheim (8,500, 63,000, 9,500) (abrigo: piso (8, 63, 8), pira (8, 63, 6)); vivo, sem dano, vida 20.0; perolas restantes 5; vinculo de retorno = fogueira em (160, 63, -64) | A fica em Helheim
+    [PASS] L1.3a (A5) jogador B recebe uma perola e vai ate a fogueira 2 B recebeu uma perola e foi ate a fogueira 2 (112, 69, -56): minecraft:overworld (112,500, 69,000, -53,500)
+    [PASS] L1.3b (A5) com A ainda em Helheim, jogador B usa a perola na fogueira 2 clique em MutableBlockPos{x=112, y=69, z=-56} face up em (112,500, 69,438, -55,439); partiu de minecraft:overworld (112,500, 69,000, -53,500)
+    [PASS] L1.4 (A5) A e B estao em Helheim ao mesmo tempo, cada um em seu lugar e com seu vinculo B em helheim:helheim (8,500, 63,000, 8,500) (abrigo: piso (8, 63, 8), pira (8, 63, 6)); vivo, sem dano, vida 20.0; perolas restantes 0; vinculo de retorno = fogueira em (112, 69, -56) | A segue em Helheim em helheim:helheim (8,500, 63,000, 9,500), sem sobreposicao com B, com o vinculo na fogueira 1 (160, 63, -64); bloco marcador e abrigo intactos
+    [PASS] L1.5 (D3b) B da dois cliques na pira dentro do mesmo tick, com a mao principal vazia 2 cliques em MutableBlockPos{x=8, y=63, z=6} face up em (8,500, 63,438, 6,592) no mesmo tick; logo depois: helheim:helheim (8,500, 63,000, 9,500)
+    [PASS] L1.6 (D3b, A5) B retorna uma unica vez, em seguranca, a fogueira 2; A segue em Helheim B em minecraft:overworld (112,500, 69,000, -56,500), a 1,0 blocos da fogueira (112, 69, -56); vivo, sem dano, vida 20.0; inventario identico ao de antes do retorno | exatamente uma mudanca de dimensao | A segue em Helheim em helheim:helheim (8,500, 63,000, 9,500) com o vinculo na fogueira 1; bloco marcador intacto
+    [PASS] L1.7 (A5, D1) A prepara a volta com um bloco de esmeralda na mao secundaria escudo guardado na bolsa; bloco de esmeralda na mao secundaria; A em helheim:helheim (8,500, 63,000, 9,500) de frente para a pira
+    [PASS] L1.8 (A5, D1) A, que entrou primeiro, retorna clique em MutableBlockPos{x=8, y=63, z=6} face up em (8,500, 63,438, 6,592)
+    [PASS] L1.9 (A5, D1) A retorna em seguranca a fogueira 1; o bloco da mao secundaria nao foi usado A em minecraft:overworld (160,500, 63,000, -64,500), a 1,0 blocos da fogueira (160, 63, -64); vivo, sem dano, vida 20.0; inventario identico ao de antes do retorno | exatamente uma mudanca de dimensao; bloco de esmeralda segue na mao secundaria; bloco marcador intacto
+    [PASS] L1.10 (arrumacao) escudo de volta a mao secundaria escudo de volta a mao secundaria; 8 esmeraldas de volta ao slot 4
+    [PASS] A6.1 jogador A repete a travessia a partir da fogueira 2 A foi ate a fogueira 2 (112, 69, -56): minecraft:overworld (112,500, 69,000, -53,500); perolas: 5
+    [PASS] A6.2 jogador A usa a perola na fogueira das almas 2 clique em MutableBlockPos{x=112, y=69, z=-56} face up em (112,500, 69,438, -55,439); partiu de minecraft:overworld (112,500, 69,000, -53,500)
+    [PASS] A6.3 A chega em seguranca ao abrigo existente, sem destruir modificacoes anteriores A em helheim:helheim (8,500, 63,000, 9,500) (abrigo: piso (8, 63, 8), pira (8, 63, 6)); vivo, sem dano, vida 20.0; perolas restantes 4; vinculo de retorno = fogueira em (112, 69, -56) | abrigo reutilizado (piso (8, 63, 8)), assinatura inalterada, bloco marcador intacto
+    [PASS] A6.4 A aciona a pira para voltar Hx_JogadorA acionou a pira com a mao principal vazia em MutableBlockPos{x=8, y=63, z=6} face up em (8,500, 63,438, 6,592)
+    [PASS] A6.5 A retorna em seguranca a fogueira 2, a origem correspondente A em minecraft:overworld (112,500, 69,000, -54,500), a 1,0 blocos da fogueira (112, 69, -56); vivo, sem dano, vida 20.0; inventario identico ao de antes do retorno | a fogueira 1 fica a 48,4 blocos do ponto de chegada
+    [PASS] A7.1 jogador A se afasta de qualquer fogueira A em minecraft:overworld (112,500, 72,000, -79,500), a 24,0 blocos da fogueira mais proxima ((112, 69, -56)); 4 perolas
+    [PASS] A7.2 arremesso normal da perola do End, sem mirar nenhum bloco entidade perola do End criada em (112.5, 73.52000000327826, -79.5); perolas 4 -> 3; A seguem em minecraft:overworld (112,500, 72,000, -79,500)
+    [PASS] A7.3 arremesso preservado: a perola leva A a um ponto do Overworld, nao a Helheim A foi levado pela perola ate minecraft:overworld (112,591, 72,121, -107,545) (deslocamento 28,05 blocos, dentro do Overworld); eventos de dano apos o arremesso: 1 (fall x5.0; queda da perola e comportamento padrao); posicao final: avaliacao: no ar, sem apoio logo abaixo dos pés
+    [PASS] A7.4 (guarda) perola agachado na fogueira acesa preserva o uso padrao A agachado de frente para a fogueira 2 (112, 69, -56) com uma perola na mao e 3 no total
+    [PASS] A7.5 (guarda) botao direito agachado com a perola uso agachado em MutableBlockPos{x=112, y=69, z=-56} face up em (112,500, 69,438, -55,439)
+    [PASS] A7.6 (guarda) agachado nao ha travessia nem consumo A segue no Overworld em minecraft:overworld (112,500, 69,000, -53,500); perolas inalteradas (3)
+    [PASS] A7.7 (guarda) fogueira apagada nao abre a travessia fogueira 2 (112, 69, -56) apagada; clique com a perola em MutableBlockPos{x=112, y=69, z=-56} face up em (112,500, 69,438, -55,439)
+    [PASS] A7.8 (guarda) fogueira apagada nao ha travessia nem consumo A segue no Overworld em minecraft:overworld (112,500, 69,000, -53,500); perolas inalteradas (3)
+    [PASS] R6.1 (risco 6) jogador A atravessa mais uma vez pela fogueira 2 A de frente para a fogueira 2 (112, 69, -56) com 3 perolas
+    [PASS] R6.2 (risco 6) A usa a perola na fogueira 2 clique em MutableBlockPos{x=112, y=69, z=-56} face up em (112,500, 69,438, -55,439); partiu de minecraft:overworld (112,500, 69,000, -53,500)
+    [PASS] R6.3 (risco 6) A chega ao abrigo A em helheim:helheim (8,500, 63,000, 9,500) (abrigo: piso (8, 63, 8), pira (8, 63, 6)); vivo, sem dano, vida 15.0; perolas restantes 2; vinculo de retorno = fogueira em (112, 69, -56)
+    [PASS] R6.4 (risco 6) a fogueira 2 e destruida e o lugar da origem fica obstruido por pedra fogueira 2 removida; 27 blocos de pedra de BlockPos{x=112, y=69, z=-56} a BlockPos{x=113, y=71, z=-55}
+    [PASS] R6.5 (risco 6) A aciona a pira de dentro do abrigo Hx_JogadorA acionou a pira com a mao principal vazia em MutableBlockPos{x=8, y=63, z=6} face up em (8,500, 63,438, 6,592)
+    [PASS] R6.6 (risco 6) origem obstruida: A volta vivo e em seguranca sobre a obstrucao A em minecraft:overworld (112,500, 69,000, -57,500): 2,0 blocos (na horizontal) e 0 de altura em relacao ao ponto onde estava a fogueira 2; vivo, sem dano, inventario intacto
+    [PASS] R6.7 (risco 6) A atravessa de novo pela fogueira 2, reacesa fogueira 2 reacesa em (112, 69, -56); A de frente para ela com 2 perolas
+    [PASS] R6.8 (risco 6) A usa a perola na fogueira 2 clique em MutableBlockPos{x=112, y=69, z=-56} face up em (112,500, 69,438, -55,439); partiu de minecraft:overworld (112,500, 69,000, -53,500)
+    [PASS] R6.9 (risco 6) A chega ao abrigo A em helheim:helheim (8,500, 63,000, 9,500) (abrigo: piso (8, 63, 8), pira (8, 63, 6)); vivo, sem dano, vida 15.0; perolas restantes 1; vinculo de retorno = fogueira em (112, 69, -56)
+    [PASS] R6.10 (risco 6) a origem fica totalmente enterrada: caixa de pedra de 19 x 19 x 13 4693 blocos de pedra de BlockPos{x=103, y=69, z=-65} a BlockPos{x=121, y=81, z=-47}
+    [PASS] R6.11 (risco 6) A aciona a pira Hx_JogadorA acionou a pira com a mao principal vazia em MutableBlockPos{x=8, y=63, z=6} face up em (8,500, 63,438, 6,592)
+    [PASS] R6.12 (risco 6) sem ponto seguro na origem: A volta ao ponto de renascimento do mundo, vivo e sem dano A em minecraft:overworld (128,500, 66,000, -95,500), a 0,0 blocos do ponto de renascimento (128, 66, -96); vivo, sem dano, inventario intacto | vinculo com a origem perdida limpo
+    [PASS] S1 (anti-softlock) um terceiro jogador e levado a Helheim sem nunca ter atravessado jogador C (UUID a23aba81-0d0e-35bf-83ff-a9424b1875fc, inventario vazio) levado direto a helheim:helheim (8,500, 63,000, 9,500) por teleporte de dimensao, sem vinculo de retorno
+    [PASS] S2 (anti-softlock) C aciona a pira com a mao vazia, sem nenhum item Hx_JogadorC acionou a pira com a mao principal vazia em MutableBlockPos{x=8, y=63, z=6} face up em (8,500, 63,438, 6,592)
+    [PASS] S3 (anti-softlock) sem vinculo, C volta ao ponto de renascimento do Overworld, vivo e sem dano C em minecraft:overworld (128,500, 66,000, -94,500), a 1,0 blocos do ponto de renascimento (128, 66, -96); vivo, sem dano, inventario intacto
+    SCENARIO PASSED
+
+    pasta dos resultados: D:\Git\Helheim\testenv\results\20261204-200441
+
+BATERIA APROVADA: D2 nos recursos do JAR e todos os cenarios de servidor (A1-A7, D1, D3, L1 e adicionais) passaram nos dois processos.

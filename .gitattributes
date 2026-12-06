@@ -1,0 +1,8 @@
+# O JAR do mod é reproduzível por SHA-256, e os arquivos de evidência precisam ser
+# guardados exatamente como foram gerados. Por isso nenhum arquivo passa por conversão
+# de fim de linha ao entrar ou sair do Git: o que é commitado é, byte a byte, o que está
+# em disco, em qualquer máquina.
+* -text
+
+*.png binary
+*.jar binary

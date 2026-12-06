@@ -1,0 +1,19 @@
+{
+  "block.helheim.return_brazier": "Return Brazier",
+  "biome.helheim.threshold": "Threshold of Helheim",
+  "message.helheim.crossing": "The pyre accepts the pearl. The crossing begins.",
+  "message.helheim.crossing.no_dimension": "This world has no Helheim (it was created without the mod). The pearl was returned.",
+  "message.helheim.crossing.failed": "The shelter could not receive you. The pearl was returned.",
+  "message.helheim.arrived": "You have arrived in Helheim. To go back to your soul campfire, use the Return Brazier with an empty main hand.",
+  "message.helheim.returning": "The cold pyre carries you back to the path of souls...",
+  "message.helheim.returned": "You are back at the soul campfire you came from.",
+  "message.helheim.returned.no_anchor": "The pyre holds no way back for you. You were taken to the world's spawn.",
+  "message.helheim.returned.origin_lost": "Your original campfire can no longer receive you. You were taken to the world's spawn.",
+  "message.helheim.return_brazier.hand_not_empty": "The Return Brazier only answers an empty main hand. Sneak to build against it.",
+  "command.helheim.info.player": "%s: dimension %s, position (%.1f, %.1f, %.1f), %s",
+  "command.helheim.info.anchor": "Return bond: soul campfire in %s (%d, %d, %d)",
+  "command.helheim.info.no_anchor": "Return bond: none (has not crossed yet).",
+  "command.helheim.info.shelter": "Threshold shelter: built, floor (%s), brazier (%s), arrival (%s)",
+  "command.helheim.info.shelter_none": "Threshold shelter: not built yet (it is raised on the first crossing).",
+  "command.helheim.info.no_dimension": "This world has no Helheim dimension."
+}

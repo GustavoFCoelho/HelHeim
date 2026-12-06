@@ -1,0 +1,66 @@
+  arquivo: D:\Git\Helheim\testenv\server-m1t1\world\DIMENSIONS\helheim\helheim\region\r.0.0.mca (1429504 bytes)
+  chunk (0, 0): status minecraft:full, DataVersion 3955, 24 secoes
+  bloco em (8, 63, 6): helheim:return_brazier
+  bloco em (9, 63, 13): minecraft:emerald_block
+  bloco em (8, 62, 9): minecraft:polished_blackstone
+  corte y=63, caixa 3,3,15,15:
+     z=3 |.............|
+     z=4 |.KBBBKbBBK...|
+     z=5 |.BR.....CB...|
+     z=6 |.b...*...B...|
+     z=7 |.K.......B...|
+     z=8 |.b.......b...|
+     z=9 |.K.......B...|
+    z=10 |.b.......b...|
+    z=11 |.B.......B...|
+    z=12 |.KjBB.BBBK...|
+    z=13 |......E......|
+    z=14 |...f...f.....|
+    z=15 |.............|
+  corte x=8, caixa 8,60,15,68:
+    y=68 |........|
+    y=67 |........|
+    y=66 |tTTTT=..|
+    y=65 |....B...|
+    y=64 |........|
+    y=63 |........|
+    y=62 |ppppBjBb|
+    y=61 |BBBBbBBB|
+    y=60 |BBBBbBBj|
+  blocos no chunk (contagem):
+    minecraft:air                                 65648  .
+    minecraft:deepslate                           23659  %
+    minecraft:water                                2910  ~
+    minecraft:tuff                                 1607  u
+    minecraft:stone_bricks                         1143  B
+    minecraft:stone                                1112  #
+    minecraft:bedrock                               778  @
+    minecraft:cracked_stone_bricks                  334  b
+    minecraft:deepslate_bricks                      150  K
+    minecraft:ice                                   125  I
+    minecraft:gravel                                115  g
+    minecraft:chiseled_stone_bricks                 113  j
+    minecraft:deepslate_iron_ore                     88  ?
+    minecraft:dirt                                   88  ?
+    minecraft:deepslate_coal_ore                     65  ?
+    minecraft:deepslate_tiles                        64  T
+    minecraft:snow_block                             57  s
+    minecraft:deepslate_redstone_ore                 50  ?
+    minecraft:polished_blackstone_bricks             42  P
+    minecraft:deepslate_tile_slab                    40  =
+    minecraft:deepslate_gold_ore                     26  ?
+    minecraft:cracked_deepslate_tiles                17  t
+    minecraft:deepslate_diamond_ore                  13  ?
+    minecraft:packed_ice                             12  i
+    minecraft:deepslate_lapis_ore                     8  ?
+    minecraft:iron_bars                               8  +
+    minecraft:polished_blackstone                     7  p
+    minecraft:iron_ore                                6  ?
+    minecraft:coal_ore                                5  ?
+    minecraft:dark_oak_fence                          4  f
+    minecraft:lantern                                 4  L
+    minecraft:glow_lichen                             2  ?
+    minecraft:barrel                                  1  R
+    minecraft:crafting_table                          1  C
+    helheim:return_brazier                            1  *
+    minecraft:emerald_block                           1  E

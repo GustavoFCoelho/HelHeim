@@ -1,0 +1,11 @@
+{
+  "type": "helheim:helheim",
+  "generator": {
+    "type": "minecraft:noise",
+    "settings": "helheim:helheim",
+    "biome_source": {
+      "type": "minecraft:fixed",
+      "biome": "helheim:threshold"
+    }
+  }
+}
